@@ -23,3 +23,12 @@ herdr/*
 # Neovim kickstart config.
 !nvim/
 !nvim/**
+
+# Kanata config (keyboard remapping; replaces Karabiner keyboard rules).
+!kanata/
+!kanata/**
+
+# OmniWM settings.
+!omniwm/
+omniwm/*
+!omniwm/settings.toml

@@ -1,0 +1,82 @@
+;; Kanata config. macOS input source stays "U.S."; Dvorak happens here.
+;; Key names in defsrc are PHYSICAL (QWERTY) positions.
+;;
+;; Space: tap = space, hold = nav layer (OmniWM).
+;; OmniWM listens on Ctrl+Opt+Cmd (+Shift = "move" variant).
+
+(defcfg
+  process-unmapped-keys yes
+  danger-enable-cmd yes
+)
+
+(defsrc
+  grv  1    2    3    4    5    6    7    8    9    0    -    =    bspc
+  tab  q    w    e    r    t    y    u    i    o    p    [    ]    \
+  caps a    s    d    f    g    h    j    k    l    ;    '    ret
+  lsft z    x    c    v    b    n    m    ,    .    /    rsft
+  lctl lalt lmet           spc            rmet ralt
+  left down up   rght home end
+)
+
+(defvar
+  ;; open as the logged-in user (kanata runs as root)
+  as-user (/bin/launchctl asuser 501 /usr/bin/sudo -u chan /usr/bin/open)
+)
+
+(defalias
+  ;; space: tap = space, hold = nav. Fast typing (key within 150ms) = always space.
+  spc  (tap-hold-release 200 300 spc (layer-while-held nav) (require-prior-idle 150))
+  ;; quote position: tap = hyphen (Dvorak "-"), hold = control
+  quo  (tap-hold-release 200 300 - lctl (require-prior-idle 150))
+  ;; left/right command: tap = backspace/enter, hold = command
+  lcmd (tap-hold-release 200 300 bspc lmet)
+  rcmd (tap-hold-release 200 300 ret rmet)
+  ;; left control = Meh (+ app launcher layer)
+  meh  (multi lctl lalt lsft (layer-while-held meh))
+
+  ;; OmniWM: Ctrl+Opt+Cmd+key (hold Shift for the "move" variant)
+  w1 C-A-M-1  w2 C-A-M-2  w3 C-A-M-3  w4 C-A-M-4  w5 C-A-M-5
+  w6 C-A-M-6  w7 C-A-M-7  w8 C-A-M-8  w9 C-A-M-9
+  wl C-A-M-left  wd C-A-M-down  wu C-A-M-up  wr C-A-M-rght
+  wtab C-A-M-tab  wret C-A-M-ret  wgrv C-A-M-grv
+  whom C-A-M-home  wend C-A-M-end
+  wt C-A-M-t  wdot C-A-M-.  wcom C-A-M-,  wmin C-A-M--  weq C-A-M-=
+  wf C-A-M-f  wb C-A-M-b  wr2 C-A-M-r  wl2 C-A-M-l  wo C-A-M-o
+
+  ;; Meh launcher
+  cmux   (cmd $as-user -a cmux)
+  chrome (cmd $as-user -a "Google Chrome")
+  slack  (cmd $as-user -a Slack)
+  dl     (cmd $as-user /Users/chan/Downloads)
+  mail   (cmd $as-user -a Mail)
+)
+
+;; Dvorak
+(deflayer base
+  grv  1    2    3    4    5    6    7    8    9    0    [    ]    bspc
+  tab  '    ,    .    p    y    f    g    c    r    l    /    =    \
+  lctl a    o    e    u    i    d    h    t    n    s    @quo ret
+  lsft ;    q    j    k    x    b    m    w    v    z    rsft
+  @meh lalt @lcmd          @spc           @rcmd ralt
+  left down up   rght home end
+)
+
+;; Space held. Keys are labelled by the Dvorak letter they type.
+(deflayer nav
+  @wgrv @w1  @w2  @w3  @w4  @w5  @w6  @w7  @w8  @w9  _    _    _    _
+  @wtab _    @wcom @wdot _   _    @wf  _    _    @wr2 @wl2 _    @weq _
+  _    _    @wo  _    _    _    _    _    @wt  _    _    @wmin @wret
+  _    _    _    _    _    _    @wb  _    _    _    _    _
+  _    _    _              _              _    _
+  @wl  @wd  @wu  @wr  @whom @wend
+)
+
+;; Left control held (Meh). Launcher keys by Dvorak letter: t=cmux b=Chrome s=Slack d=Downloads m=Mail
+(deflayer meh
+  _    _    _    _    _    _    _    _    _    _    _    _    _    _
+  _    _    _    _    _    _    _    _    _    _    _    _    _    _
+  _    _    _    _    _    _    @dl  _    @cmux _   @slack _   _
+  _    _    _    _    _    _    @chrome @mail _  _    _    _
+  _    _    _              _              _    _
+  _    _    _    _    _    _
+)
