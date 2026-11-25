@@ -919,28 +919,6 @@
                 "type": "basic"
               }
             ]
-          },
-          {
-            "description": "Mouse button6 to enter",
-            "manipulators": [
-              {
-                "from": {
-                  "modifiers": {
-                    "optional": [
-                      "any"
-                    ]
-                  },
-                  "pointing_button": "button6"
-                },
-                "to": [
-                  {
-                    "key_code": "return_or_enter",
-                    "repeat": false
-                  }
-                ],
-                "type": "basic"
-              }
-            ]
           }
         ]
       },
@@ -951,7 +929,7 @@
             "product_id": 45108,
             "vendor_id": 1133
           },
-          "ignore": false,
+          "ignore": true,
           "ignore_vendor_events": true
         },
         {

@@ -1,6 +1,6 @@
 #!/bin/bash
-# Hand keyboards from Karabiner to kanata. Karabiner keeps the mouse (button6 -> enter)
-# and provides the VirtualHIDDevice daemon kanata talks to.
+# Hand keyboards from Karabiner to kanata. Karabiner stays installed only
+# for the VirtualHIDDevice daemon kanata talks to.
 # Auto-rolls back if kanata doesn't come up.
 set -uo pipefail
 
