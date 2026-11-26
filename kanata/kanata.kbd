@@ -29,9 +29,6 @@
          () @spcth break)
   ;; quote position: tap = hyphen (Dvorak "-"), hold = control
   quo  (tap-hold-release 200 300 - lctl (require-prior-idle 150))
-  ;; left/right command: tap = backspace/enter, hold = command (active as soon as another key is pressed)
-  lcmd (tap-hold-press 200 300 bspc lmet)
-  rcmd (tap-hold-press 200 300 ret rmet)
 
   ;; OmniWM: Ctrl+Opt+Cmd+key (hold Shift for the "move" variant)
   w1 C-A-M-1  w2 C-A-M-2  w3 C-A-M-3  w4 C-A-M-4  w5 C-A-M-5
@@ -51,7 +48,7 @@
   tab  '    ,    .    p    y    f    g    c    r    l    /    =    \
   lctl a    o    e    u    i    d    h    t    n    s    @quo ret
   lsft ;    q    j    k    x    b    m    w    v    z    rsft
-  lctl lalt @lcmd          @spc           @rcmd ralt
+  lctl lalt lmet           @spc           rmet ralt
   left down up   rght home end
 )
 
